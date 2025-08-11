@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tim Sepak Bola Muda</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <style>
+    :root {
+      --primary: #ff69b4;
+      --bg: #010101;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg);
+      color: #fff;
+    }
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 7%;
+      background-color: rgba(1, 1, 1, 0.8);
+      border-bottom: 1px solid #513c28;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+    }
+    .navbar .navbar-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .navbar .navbar-logo span {
+      color: var(--primary);
+    }
+    .navbar .navbar-nav a {
+      color: #fff;
+      font-size: 1.4rem;
+      margin: 0 1rem;
+      cursor: pointer;
+    }
+    .navbar .navbar-nav a:hover {
+      color: var(--primary);
+    }
+    .navbar .navbar-extra a {
+      color: #fff;
+      margin: 0 0.5rem;
+    }
+    #hamburger-menu {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      text-align: center;
+      padding: 0 7%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero .content {
+      position: relative;
+      z-index: 1;
+    }
+    .hero .content h1 {
+      font-size: 3rem;
+    }
+    .hero .content span {
+      color: var(--primary);
+    }
+    .cta {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: var(--primary);
+      color: #fff;
+      margin-top: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    /* Section */
+    section {
+      padding: 6rem 7% 2rem;
+      display: none; /* awalnya disembunyikan */
+    }
+    section.active {
+      display: block; /* tampil ketika aktif */
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .menu-item {
+      background: #222;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      text-align: center;
+    }
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .menu-item h3 {
+      margin: 0.5rem 0;
+    }
+    .menu-item p {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      #hamburger-menu {
+        display: inline-block;
+      }
+      .navbar .navbar-nav {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        background-color: #fff;
+        width: 20rem;
+        height: 100vh;
+        transition: 0.3s;
+        flex-direction: column;
+        padding-top: 2rem;
+      }
+      .navbar .navbar-nav a {
+        color: var(--bg);
+        margin: 1.5rem;
+      }
+      .navbar .navbar-nav.active {
+        right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-logo">Tim <span>Sepak Bola</span></a>
+    <div class="navbar-nav">
+      <a data-target="about">Tentang Kami</a>
+      <a data-target="menu-makanan">Daftar Pemain</a>
+      <a data-target="menu-latihan">Jadwal Latihan</a>
+      <a data-target="contact">Kontak</a>
+    </div>
+    <div class="navbar-extra">
+      <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <main class="content">
+      <h1>Selamat Datang di <span>Tim Sepak Bola Muda</span></h1>
+      <p>Tempat para bakat muda berkembang menjadi bintang lapangan.</p>
+      <a href="#" class="cta" onclick="showSection('about')">Lihat Info</a>
+    </main>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section id="about">
+    <h2>Tentang Kami</h2>
+    <p style="text-align:center;max-width:700px;margin:auto;">
+      Tim Sepak Bola Muda adalah komunitas olahraga yang fokus mengembangkan potensi pemain muda melalui latihan intensif, disiplin, dan kerja sama tim.
+    </p>
+  </section>
+
+  <!-- Daftar Pemain -->
+  <section id="menu-makanan">
+    <h2>Daftar Pemain</h2>
+    <div class="menu-container">
+      <div class="menu-item"><img src="https://via.placeholder.com/300x200" alt=""><h3>Andi</h3><p>Penyerang</p></div>
+      <div class="menu-item"><img src="https://via.placeholder.com/300x200" alt=""><h3>Budi</h3><p>Gelandang</p></div>
+      <div class="menu-item"><img src="https://via.placeholder.com/300x200" alt=""><h3>Candra</h3><p>Bek</p></div>
+    </div>
+  </section>
+
+  <!-- Jadwal Latihan -->
+  <section id="menu-latihan">
+    <h2>Jadwal Latihan</h2>
+    <p style="text-align:center;">Senin, Rabu, Jumat - 16:00 WIB di Lapangan Utama</p>
+  </section>
+
+  <!-- Kontak -->
+  <section id="contact">
+    <h2>Kontak</h2>
+    <p style="text-align:center;">Email: info@timsepakbola.com | Telp: 0812-3456-7890</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Tim Sepak Bola Muda. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    feather.replace();
+
+    // Navbar Toggle
+    const navbarNav = document.querySelector('.navbar-nav');
+    document.querySelector('#hamburger-menu').onclick = () => {
+      navbarNav.classList.toggle('active');
+    };
+
+    document.addEventListener('click', function(e) {
+      if (!document.querySelector('#hamburger-menu').contains(e.target) && !navbarNav.contains(e.target)) {
+        navbarNav.classList.remove('active');
+      }
+    });
+
+    // Show section when menu clicked
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: document.getElementById(id).offsetTop - 60, behavior: 'smooth' });
+    }
+
+    // Attach event to navbar links
+    document.querySelectorAll('.navbar-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('data-target');
+        showSection(targetId);
+      });
+    });
+  </script>
+
+</body>
+</html>
